@@ -1,0 +1,26 @@
+main {
+    padding-top: 2rem;
+}
+/* Arrange the home page links with space between them. */
+.feature-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* Give each feature link a card shape. */
+.feature-links a {
+    flex: 1 1 12rem;
+    padding: 1.5rem;
+    border: 1px solid #b8c5d3;
+    border-radius: 0.5rem;
+    background-color: #f2f6fa;
+    color: #17365d;
+    text-align: center;
+}
+
+.feature-links a:hover,
+.feature-links a:focus-visible {
+    background-color: #dce9f7;
+}
