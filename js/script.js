@@ -40,6 +40,9 @@ async function loadCurrentTemperature() {
             const low = weather.daily.temperature_2m_min[index];
 
             const item = document.createElement("li");
+            item.className = "card bg-light p-3";
+            item.textContent = `${date} — High ${high} °F, Low ${low} °F`;
+            forecastList.appendChild(item);
             item.textContent = `${date} — High ${high} °F, Low ${low} °F`;
             forecastList.appendChild(item);
         });
