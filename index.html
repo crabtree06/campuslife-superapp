@@ -9,18 +9,26 @@
     <script src="js/script.js" defer></script>
 </head>
 <body>
-    <header>
-        <p>AbbeyLife</p>
+    <!-- header and navigation links for all pages with bootstraps used for the styling. This will be used on every page. -->
+<header class="bg-dark" data-bs-theme="dark">
+    <nav class="navbar">
+        <div class="container d-flex flex-wrap gap-2">
+            <a class="navbar-brand" href="index.html">AbbeyLife</a>
 
-        <!-- header for the page and main navigation to other pages -->
-         <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href='weather.html'>Weather</a></li>
-                <li><a href='events.html'>Events</a></li>
+            <ul class="navbar-nav flex-row flex-wrap gap-3">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="weather.html">Weather</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="events.html">Events</a>
+                </li>
             </ul>
-         </nav>
-    </header>
+        </div>
+    </nav>
+</header>
 
     <!-- main content and cards of each page -->
     <main class="container">
