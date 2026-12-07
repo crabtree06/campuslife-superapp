@@ -26,17 +26,17 @@
         <h1>Off-Campus Events</h1>
         <p>Discover things to do near Belmont, NC.</p>
 
-        <!-- Sample event to use while building the page -->
+        <!-- gets the real event data from the api and shows the time date name and location and gives a description of the event -->
         <article class="event-card">
-            <h2>Downtown Art Walk</h2>
-            <p>Sample event</p>
+            <h2 id="event-title">Loading Event...</h2>
+            <p><a id="event-link" hidden>Check event schedule</a></p>
             <ul>
-                <li>Date: Saturday, April 17</li>
-                <li>Time: 2:00 PM</li>
-                <li>Location: Downtown Belmont</li>
+                <li>Dates: <span id="event-date"></span></li>
+                <li>Listed start time: <span id="event-time"></span></li>
+                <li>Location: <span id="event-location"></span></li>
             </ul>
             <button type="button" id="details-button">Show details</button>
-            <p id="event-details" hidden>Walk through downtown Belmont and browse artwork from local artists.</p>
+            <p id="event-details" hidden></p>
         </article>
     </main>
 </body>

@@ -77,3 +77,51 @@ if (diningDay && diningHours) {
         }
     });
 }
+
+async function loadSavedEvents() {
+    try {
+        const response = await fetch("events.json");
+
+        if (!response.ok) {
+            throw new Error(`Could not load events.json (${response.status}).`);
+        }
+
+        const events = await response.json();
+        const eventTitle = document.getElementById("event-title");
+
+        if (eventTitle && events.length === 0) {
+            eventTitle.textContent = "No events found for the selected date.";
+            return;
+        }
+
+        if (eventTitle && events.length > 0) {
+            eventTitle.textContent = events[0].title;
+            document.getElementById("event-location").textContent = events[0].venue_name;
+
+            const event = events[0];
+            document.getElementById("event-time").textContent =
+                event.start_time || "Time not listed";
+            eventDetails.textContent = event.description || "No description available.";
+            const eventLink = document.getElementById("event-link");
+
+            if (event.detail_page_url && event.detail_page_url.startsWith("https://")) {
+                eventLink.href = event.detail_page_url;
+                eventLink.hidden = false;
+            }
+            const eventDate = document.getElementById("event-date");
+
+            if (event.end_date && event.end_date !== event.event_date) {
+                eventDate.textContent = `${event.event_date} to ${event.end_date}`;
+            } else {
+                eventDate.textContent = event.event_date;
+            }
+}
+    } catch (error) {
+        document.getElementById("event-title").textContent = "Could not load the event.";
+        console.error(error.message);
+    }
+}
+
+if (detailsButton) {
+    loadSavedEvents();
+}
