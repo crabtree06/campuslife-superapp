@@ -52,3 +52,28 @@ async function loadCurrentTemperature() {
 if (temperatureElement) {
     loadCurrentTemperature();
 }
+
+const diningDay = document.getElementById("dining-day");
+const diningHours = document.getElementById("dining-hours");
+
+if (diningDay && diningHours) {
+    // Sample hours for testing. Replace these with the college's posted hours.
+    const hoursByDay = {
+        monday: "7:00 AM to 8:00 PM",
+        tuesday: "7:00 AM to 8:00 PM",
+        wednesday: "7:00 AM to 8:00 PM",
+        thursday: "7:00 AM to 8:00 PM",
+        friday: "7:00 AM to 8:00 PM",
+        saturday: "10:00 AM to 6:00 PM",
+        sunday: "10:00 AM to 6:00 PM"
+    };
+
+    // Update the displayed hours when the selected day changes.
+    diningDay.addEventListener("change", function () {
+        if (diningDay.value === "") {
+            diningHours.textContent = "Choose a day to see the dining hall hours.";
+        } else {
+            diningHours.textContent = `Dining Hall hours: ${hoursByDay[diningDay.value]}`;
+        }
+    });
+}

@@ -6,6 +6,7 @@
     <title>AbbeyLife</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
     <header>
@@ -33,7 +34,19 @@
 
         <section>
             <h2>Campus Dining</h2>
-            <p>Check dining hall hours before heading out.</p>
+            <label for="dining-day">Choose a day</label>
+            <select id="dining-day">
+                <option value="">Select a day</option>
+                <option value="monday">Monday</option>
+                <option value="tuesday">Tuesday</option>
+                <option value="wednesday">Wednesday</option>
+                <option value="thursday">Thursday</option>
+                <option value="friday">Friday</option>
+                <option value="saturday">Saturday</option>
+                <option value="sunday">Sunday</option>
+            </select>
+
+    <p id="dining-hours">Choose a day to see the dining hall hours.</p>
         </section>
     </main>
 </body>
